@@ -1,0 +1,39 @@
+{% extends 'base.html '%} 
+
+{% block title %} 
+Страница регистрации 
+{% endblock %}
+
+{% block body %}
+<div>
+  <div class="login__form">
+    <h2>Вход в систему</h2>
+    <form id="loginForm" method="POST" action="/">
+      <div class="form__group">
+        <label for="username">Логин</label>
+        <input type="text" id="username" name="username" placeholder="Введите логин" required>
+      </div>
+
+      <div class="form__group">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" placeholder="Введите пароль" required>
+      </div>
+
+      <button type="submit" id="login-btn">Войти</button>
+    </form>
+  </div>
+</div>
+
+{% if error %}
+<script>
+  alert("{{ error }}");
+</script>
+{% endif %} 
+
+{% if success %}
+<script>
+  alert("{{ success }}");
+</script>
+{% endif %} 
+
+{% endblock %}
